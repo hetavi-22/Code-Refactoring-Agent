@@ -1,0 +1,24 @@
+# API CONTRACT, written in SDL
+
+type Loan {
+  loanId: ID!
+  originalUnpaidPrincipalBalance: Float!
+  loanStatus: String!
+  borrower: Borrower!
+}
+
+type Borrower {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  ssn: String!
+}
+
+input LoanFilter {
+  loanStatus: String
+}
+
+type Query {
+  # Fetch loans, optionally filtered by status.
+  loans(filter: LoanFilter): [Loan!]!
+}
