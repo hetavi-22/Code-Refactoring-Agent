@@ -1,0 +1,28 @@
+
+import os
+import sqlite3
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "mortgage.db")
+
+SQL_QUERY = """
+SELECT l.loan_id, l.orig_upb, l.status, b.first_name, b.last_name, b.ssn, l.qzpid
+FROM loans l
+JOIN borrowers b ON l.borrower_id = b.id
+WHERE l.status = 'active'
+"""
+
+
+def get_active_loans_with_borrower() -> list[dict]:
+    """Runs the legacy SQL query and returns rows as plain dicts."""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    cur.execute(SQL_QUERY)
+    rows = [dict(row) for row in cur.fetchall()]
+    conn.close()
+    return rows
+
+
+if __name__ == "__main__":
+    for row in get_active_loans_with_borrower():
+        print(row)
